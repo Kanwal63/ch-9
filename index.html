@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chapter 9: Quality Education Vocabulary Test</title>
+<style>
+  body { 
+    font-family: "Poppins", sans-serif; 
+    background: linear-gradient(135deg, #001233, #002f6c, #003d99); 
+    color: #fff; 
+    text-align: center; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  header { 
+    background: linear-gradient(90deg, #001c45, #004aad); 
+    padding: 18px; 
+    font-size: 22px; 
+    font-weight: 700; 
+    color: #ffd700; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); 
+    letter-spacing: 1px; 
+  }
+
+  header span { color: #ffffff; }
+  header img { width: 22px; height: 22px; vertical-align: middle; margin-right: 6px; }
+
+  h1 { 
+    font-size: 30px; 
+    margin-top: 20px; 
+    font-weight: 700; 
+    color: #00e6e6; 
+    text-shadow: 0 0 10px rgba(0,230,230,0.7); 
+  }
+
+  .vocab-heading-block { 
+    background: linear-gradient(135deg, rgba(255,0,0,0.15), rgba(255,0,0,0.1)); 
+    border: 2px solid red; 
+    border-radius: 14px; 
+    display: inline-block; 
+    padding: 14px 35px; 
+    margin-top: 12px; 
+    color: #ffd700; 
+    font-size: 26px; 
+    font-weight: 700; 
+    text-shadow: 0 0 8px rgba(255,215,0,0.5); 
+    box-shadow: 0 0 15px rgba(255,0,0,0.3); 
+  }
+
+  #game { 
+    max-width: 520px; 
+    margin: 35px auto; 
+    background: rgba(255,255,255,0.08); 
+    border-radius: 20px; 
+    padding: 30px; 
+    box-shadow: 0 0 35px rgba(0,0,0,0.5); 
+    backdrop-filter: blur(5px); 
+  }
+
+  #word { 
+    font-size: 32px; 
+    font-weight: bold; 
+    color: #ffffff; 
+    margin-bottom: 20px; 
+    text-shadow: 1px 1px 6px rgba(255,255,255,0.6); 
+    letter-spacing: 1px; 
+  }
+
+  .option { 
+    background: rgba(0,0,0,0.5); 
+    border: 2px solid transparent; 
+    border-radius: 14px; 
+    padding: 20px; 
+    margin: 15px 0; 
+    font-size: 22px; 
+    font-weight: 600; 
+    color: #fff; 
+    transition: all 0.3s ease; 
+    cursor: pointer; 
+    letter-spacing: 1px; 
+  }
+
+  .option:hover { 
+    background: linear-gradient(90deg, rgba(255,215,0,0.15), rgba(0,230,230,0.1)); 
+    border-color: #00e6e6; 
+    box-shadow: 0 0 18px rgba(0,230,230,0.4); 
+    transform: scale(1.03); 
+  }
+
+  .correct { 
+    background: linear-gradient(90deg, #059669, #10b981) !important; 
+    border-color: #22c55e; 
+    box-shadow: 0 0 18px rgba(34,197,94,0.7); 
+  }
+
+  .wrong { 
+    background: linear-gradient(90deg, #991b1b, #dc2626) !important; 
+    border-color: #f87171; 
+    box-shadow: 0 0 15px rgba(248,113,113,0.6); 
+  }
+
+  #result { 
+    font-size: 22px; 
+    margin-top: 20px; 
+    color: #ffd700; 
+    text-shadow: 0 0 5px rgba(255,215,0,0.5); 
+  }
+
+  #feedback { 
+    font-size: 22px; 
+    font-weight: bold; 
+    margin-top: 15px; 
+  }
+
+  #restart { 
+    background: linear-gradient(90deg, #007c91, #00b3b3); 
+    color: #fff; 
+    border: none; 
+    padding: 12px 28px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    margin-top: 15px; 
+    transition: 0.3s; 
+    box-shadow: 0 0 10px rgba(0,179,179,0.4); 
+  }
+
+  #restart:hover { 
+    background: linear-gradient(90deg, #0099a8, #00dcdc); 
+    transform: scale(1.05); 
+  }
+
+  #bottom-controls { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 15px; 
+    margin-top: 25px; 
+    flex-wrap: wrap; 
+  }
+
+  .extra-btn, #score, #wrongCount { 
+    background: linear-gradient(135deg, #003d99, #006ad5); 
+    border: none; 
+    color: #fff; 
+    padding: 12px 24px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    transition: 0.3s; 
+    box-shadow: 0 0 10px rgba(0,106,213,0.4); 
+  }
+
+  #set-selection { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 25px; 
+    max-width: 650px; 
+    margin: 50px auto; 
+  }
+
+  .set-btn { 
+    background: linear-gradient(135deg, #004aad, #0073e6); 
+    color: white; 
+    padding: 26px; 
+    border-radius: 16px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    width: 45%; 
+    transition: 0.3s; 
+    box-shadow: 0 0 18px rgba(0,0,0,0.3); 
+    letter-spacing: 0.5px; 
+    font-weight: 700; 
+  }
+
+  .set-btn:hover { 
+    background: linear-gradient(135deg, #0073e6, #00aaff); 
+    box-shadow: 0 0 20px rgba(0,170,255,0.5); 
+    transform: scale(1.05); 
+  }
+
+  @media(max-width:600px){ 
+    #game { width: 90%; padding: 18px; } 
+    h1 { font-size: 24px; } 
+    #word { font-size: 26px; } 
+    .option { font-size: 20px; padding: 16px; } 
+    .set-btn { width: 80%; font-size: 16px; } 
+    header img { width: 18px; height: 18px; } 
+    .vocab-heading-block { font-size: 22px; padding: 10px 24px; } 
+  }
+</style>
+</head>
+<body>
+
+<header>
+  Shaheen School & Coaching Center <br>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  <span>03138682068</span>
+</header>
+
+<h1>Unit 9: Quality Education: A Key To Success</h1>
+<div class="vocab-heading-block">Vocabulary Test</div>
+
+<div id="set-selection">
+  <div class="set-btn" onclick="startSet(0)">Set 1 (Words 1–20)</div>
+  <div class="set-btn" onclick="startSet(1)">Set 2 (Words 21–40)</div>
+  <div class="set-btn" onclick="startSet(2)">Set 3 (Words 41–60)</div>
+  <div class="set-btn" onclick="startSet(3)">Set 4 (Words 61–80)</div>
+</div>
+
+<div id="game" style="display:none;">
+  <div id="word">Loading...</div>
+  <div id="options"></div>
+  <div id="result"></div>
+  <div id="feedback"></div>
+
+  <div id="bottom-controls">
+    <div id="score">Correct: 0 / 0</div> 
+    <div id="wrongCount">Wrong: 0</div>
+    <button id="restart" class="extra-btn" onclick="restartGame()">🔄 Reset</button>
+  </div>
+</div>
+
+<script>
+const vocab=[
+  // Set 1 (1–20)
+  {word:"Education", meaning:"learning and knowledge (تعلیم)"},
+  {word:"Quality", meaning:"standard or excellence (معیار)"},
+  {word:"Success", meaning:"achievement (کامیابی)"},
+  {word:"Skill", meaning:"ability (مہارت)"},
+  {word:"Knowledge", meaning:"information acquired (علم)"},
+  {word:"Literacy", meaning:"ability to read/write (خواندگی)"},
+  {word:"Curriculum", meaning:"study program (نصاب)"},
+  {word:"Teacher", meaning:"educator (استاد)"},
+  {word:"Student", meaning:"learner (طالب علم)"},
+  {word:"Assessment", meaning:"evaluation (تشخیص)"},
+  {word:"Learning", meaning:"acquiring knowledge (سیکھنا)"},
+  {word:"Competence", meaning:"capability (صلاحیت)"},
+  {word:"Improvement", meaning:"progress (بہتری)"},
+  {word:"Opportunity", meaning:"chance (موقع)"},
+  {word:"Development", meaning:"growth (ترقی)"},
+  {word:"Motivation", meaning:"drive to achieve (حوصلہ افزائی)"},
+  {word:"Innovation", meaning:"new ideas (جدت)"},
+  {word:"Participation", meaning:"involvement (شرکت)"},
+  {word:"Understanding", meaning:"comprehension (سمجھ)"},
+  {word:"Excellence", meaning:"highest quality (کمال)"},
+  // Set 2 (21–40)
+  {word:"Equality", meaning:"fair treatment (برابری)"},
+  {word:"Access", meaning:"availability (رسائی)"},
+  {word:"Policy", meaning:"guideline (پالیسی)"},
+  {word:"Collaboration", meaning:"working together (اشتراک)"},
+  {word:"Resources", meaning:"materials/support (وسائل)"},
+  {word:"Environment", meaning:"learning surroundings (ماحول)"},
+  {word:"Empowerment", meaning:"enable to succeed (اختیار دینا)"},
+  {word:"Curricular-activities", meaning:"study-related tasks (نصابی سرگرمیاں)"},
+  {word:"Teacher-training", meaning:"preparing teachers (اساتذہ کی تربیت)"},
+  {word:"Evaluation", meaning:"judging performance (تشخیص)"},
+  {word:"Standard", meaning:"level of quality (معیار)"},
+  {word:"Classroom", meaning:"learning space (کلاس روم)"},
+  {word:"Motivational", meaning:"inspiring (حوصلہ افزا)"},
+  {word:"Achievement", meaning:"attainment (کامیابی)"},
+  {word:"Innovation-policy", meaning:"policy for new ideas (پالیسی برائے جدت)"},
+  {word:"Continuous-learning", meaning:"ongoing study (مسلسل تعلیم)"},
+  {word:"Engagement", meaning:"active participation (مشارکت)"},
+  {word:"Learning-outcome", meaning:"result of study (تعلیمی نتیجہ)"},
+  {word:"Competency", meaning:"skill/ability (مہارت)"},
+  {word:"Education-system", meaning:"structured learning (تعلیمی نظام)"},
+  // Set 3 (41–60)
+  {word:"Inclusiveness", meaning:"everyone included (شمولیت)"},
+  {word:"Motivated", meaning:"driven to act (حوصلہ مند)"},
+  {word:"Leadership", meaning:"guidance skill (قیادت)"},
+  {word:"Collaboration-skill", meaning:"working together ability (اشتراکی مہارت)"},
+  {word:"Adaptability", meaning:"ability to adjust (مطابقت)"},
+  {word:"Critical-thinking", meaning:"analyzing skill (تنقیدی سوچ)"},
+  {word:"Problem-solving", meaning:"finding solutions (مسائل حل کرنا)"},
+  {word:"Digital-literacy", meaning:"using digital tools (ڈیجیٹل خواندگی)"},
+  {word:"Communication", meaning:"sharing ideas (ابلاغ)"},
+  {word:"Confidence", meaning:"self-assurance (اعتماد)"},
+  {word:"Self-discipline", meaning:"self-control (خود نظم و ضبط)"},
+  {word:"Ethics", meaning:"moral principles (اخلاقیات)"},
+  {word:"Responsibility", meaning:"accountability (ذمہ داری)"},
+  {word:"Participation-skills", meaning:"ability to join activities (شرکت کی مہارت)"},
+  {word:"Teamwork", meaning:"working as a group (ٹیم ورک)"},
+  {word:"Learning-strategy", meaning:"plan for learning (سیکھنے کی حکمت عملی)"},
+  {word:"Resource-management", meaning:"using resources effectively (وسائل کا انتظام)"},
+  {word:"Educational-planning", meaning:"planning for education (تعلیمی منصوبہ بندی)"},
+  {word:"Teacher-support", meaning:"helping teachers (اساتذہ کی حمایت)"},
+  {word:"Student-centred", meaning:"focused on learner (طالب علم مرکزیت)"},
+  // Set 4 (61–80)
+  {word:"Motivational-techniques", meaning:"methods to inspire (حوصلہ افزا طریقے)"},
+  {word:"Effective-teaching", meaning:"teaching that works (موثر تدریس)"},
+  {word:"Learning-resources", meaning:"materials for learning (تعلیمی وسائل)"},
+  {word:"Equity", meaning:"fairness (انصاف)"},
+  {word:"Teacher-quality", meaning:"skill level of teacher (اساتذہ کا معیار)"},
+  {word:"Lifelong-learning", meaning:"learning all life (طویل المدتی تعلیم)"},
+  {word:"Knowledge-sharing", meaning:"sharing what you know (علم کی تقسیم)"},
+  {word:"Inclusive-education", meaning:"education for all (شمولیتی تعلیم)"},
+  {word:"Educational-policy", meaning:"rules for education (تعلیمی پالیسی)"},
+  {word:"Learning-culture", meaning:"habit of learning (سیکھنے کی ثقافت)"},
+  {word:"Assessment-methods", meaning:"ways to evaluate (تشخیصی طریقے)"},
+  {word:"Teacher-collaboration", meaning:"teachers working together (اساتذہ کا اشتراک)"},
+  {word:"Student-motivation", meaning:"encouraging learners (حوصلہ افزائی)"},
+  {word:"Educational-innovation", meaning:"new ideas in education (تعلیمی جدت)"},
+  {word:"Learning-environment", meaning:"place to learn (تعلیمی ماحول)"},
+  {word:"Skill-development", meaning:"improving abilities (مہارت کی ترقی)"},
+  {word:"Educational-research", meaning:"studying education (تعلیمی تحقیق)"},
+  {word:"Teacher-empowerment", meaning:"supporting teachers (اساتذہ کو بااختیار بنانا)"},
+  {word:"Quality-assurance", meaning:"ensuring high standard (معیار کی یقین دہانی)"},
+  {word:"Outcome-based-learning", meaning:"learning with results (نتائج پر مبنی تعلیم)"}
+];
+
+let current=0,score=0,total=0,wrong=0,currentSet=[];
+const wordDiv=document.getElementById("word");
+const optionsDiv=document.getElementById("options");
+const resultDiv=document.getElementById("result");
+const feedbackDiv=document.getElementById("feedback");
+const scoreDiv=document.getElementById("score");
+const wrongDiv=document.getElementById("wrongCount");
+const restartBtn=document.getElementById("restart");
+
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}}
+
+function startSet(setIndex){
+  document.getElementById("set-selection").style.display="none";
+  document.getElementById("game").style.display="block";
+  currentSet=vocab.slice(setIndex*20,(setIndex+1)*20);
+  score=0;wrong=0;current=0;total=currentSet.length;
+  scoreDiv.textContent=`Correct: 0 / ${total}`;
+  wrongDiv.textContent=`Wrong: 0`;
+  loadWord();
+}
+
+function loadWord(){
+  resultDiv.textContent="";
+  feedbackDiv.textContent="";
+  optionsDiv.innerHTML="";
+  if(current>=currentSet.length){
+    wordDiv.textContent="🎉 Game Complete!";
+    resultDiv.innerHTML=`Your Final Score: <b>${score}/${currentSet.length}</b>`;
+    return;
+  }
+  const w=currentSet[current];
+  wordDiv.textContent=w.word.toUpperCase();
+  let options=[w.meaning];
+  while(options.length<3){
+    const random=currentSet[Math.floor(Math.random()*currentSet.length)].meaning;
+    if(!options.includes(random)) options.push(random);
+  }
+  shuffleArray(options);
+  options.forEach(opt=>{
+    const btn=document.createElement("div");
+    btn.className="option";
+    btn.textContent=opt;
+    btn.onclick=function(){checkAnswer(this,w.meaning);}
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn,correct){
+  const allBtns=document.querySelectorAll(".option");
+  allBtns.forEach(b=>b.onclick=null);
+  if(btn.textContent===correct){
+    btn.classList.add("correct");
+    score++;
+    feedbackDiv.textContent="✔ Correct!";
+  } else {
+    btn.classList.add("wrong");
+    feedbackDiv.textContent=`❌ Wrong! Correct: ${correct}`;
+    allBtns.forEach(b=>{if(b.textContent===correct)b.classList.add("correct");});
+    wrong++;
+  }
+  scoreDiv.textContent=`Correct: ${score} / ${total}`;
+  wrongDiv.textContent=`Wrong: ${wrong}`;
+  current++;
+  setTimeout(loadWord,1200);
+}
+
+function restartGame(){
+  document.getElementById("set-selection").style.display="flex";
+  document.getElementById("game").style.display="none";
+  current=0;score=0;wrong=0;
+  feedbackDiv.textContent="";
+  resultDiv.textContent="";
+  scoreDiv.textContent=`Correct: 0 / 0`;
+  wrongDiv.textContent=`Wrong: 0`;
+}
+</script>
+</body>
+</html>
